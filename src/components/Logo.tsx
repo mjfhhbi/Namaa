@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import namaLogoImg from '../assets/images/nama_store_logo_1791976961130.webp';
 
 interface LogoProps {
   size?: number;
@@ -19,7 +18,7 @@ export const Logo: React.FC<LogoProps> = ({ size = 48, className = '', showText 
       >
         {!imgError ? (
           <img 
-            src={namaLogoImg} 
+            src="/nama-logo.webp" 
             alt="لوگو رسمی فروشگاه ناما" 
             className="w-full h-full object-cover rounded-full"
             referrerPolicy="no-referrer"

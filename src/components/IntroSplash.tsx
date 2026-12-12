@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import namaLogoImg from '../assets/images/nama_store_logo_1791976961130.webp';
 import { Sparkles, ArrowLeft } from 'lucide-react';
 
 import { StoreSettings } from '../types';
@@ -133,7 +132,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ settings, onComplete }
           <div className="w-full h-full rounded-full border-2 border-[#163826] bg-[#FAF8F3] shadow-xl shadow-[#163826]/10 p-1 flex items-center justify-center overflow-hidden">
             {/* Authentic Nama Official Logo */}
             <img
-              src={namaLogoImg}
+              src="/nama-logo.webp"
               alt="لوگوی رسمی مواد غذایی ناما"
               className={`w-full h-full object-cover rounded-full transition-all duration-700 ease-out ${
                 stage >= 1 

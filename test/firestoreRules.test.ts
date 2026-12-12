@@ -29,6 +29,7 @@ import { onRequestPost as deleteOrderPost } from '../functions/api/admin/orders/
 import { onRequestPost as clearOrdersPost } from '../functions/api/admin/orders/clear';
 import { onRequestPost as testNtfyPost } from '../functions/api/admin/notifications/test-ntfy';
 import { onRequestPost as logoutAdminPost } from '../functions/api/admin/logout';
+import { onRequestPost as changePinPost } from '../functions/api/admin/change-pin';
 import { signAdminJwt } from '../functions/lib/edgeSecurity';
 import { Env, EventContext } from '../functions/types';
 
@@ -174,6 +175,13 @@ export async function runAdminEndpointAuthTests() {
       url: 'https://example.com/api/admin/logout',
       body: {},
       handler: logoutAdminPost
+    },
+    {
+      name: 'POST /api/admin/change-pin',
+      method: 'POST',
+      url: 'https://example.com/api/admin/change-pin',
+      body: { currentPin: '123456', newPin: '654321' },
+      handler: changePinPost
     }
   ];
 

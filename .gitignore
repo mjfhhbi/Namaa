@@ -5,8 +5,10 @@ node_modules/
 
 # Production build outputs
 dist/
+dev-dist/
 build/
 coverage/
+bun.lock
 
 # Application persistent and sensitive data
 data/

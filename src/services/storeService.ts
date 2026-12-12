@@ -5,7 +5,7 @@ import {
   getDoc, 
   onSnapshot 
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import { db } from '../firebase';
 import { Product, Order, StoreSettings, OrderStatus, DEFAULT_STORE_SETTINGS as DEFAULT_SETTINGS, AUTHENTIC_DEFAULT_PRODUCTS } from '../types';
 
 const DEFAULT_PRODUCTS: Product[] = AUTHENTIC_DEFAULT_PRODUCTS;
@@ -384,44 +384,25 @@ export async function resetSampleProducts(): Promise<Product[]> {
 // Fetch Orders (strictly restricted to Admin)
 export async function fetchOrders(): Promise<Order[]> {
   const authHeaders = getAdminAuthHeaders();
-  // 1. If admin is authenticated, attempt server-side fetch with requireAdminAuth
-  if (authHeaders['x-admin-token'] || authHeaders['Authorization']) {
-    try {
-      const res = await fetch('/api/admin/orders', {
-        headers: authHeaders,
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.success && Array.isArray(data.orders)) {
-          return data.orders;
-        }
-      }
-    } catch (e) {
-      console.warn('Server admin orders fetch notice:', e);
-    }
+  if (!authHeaders['x-admin-token'] && !authHeaders['Authorization']) {
+    return [];
   }
 
-  // 2. Direct Firestore fetch (will succeed if user is verified owner/admin, or safely fail per rules)
-  const path = 'orders';
   try {
-    const querySnapshot = await getDocs(collection(db, path));
-    if (!querySnapshot.empty) {
-      const list: Order[] = [];
-      querySnapshot.forEach(docSnap => {
-        list.push(docSnap.data() as Order);
-      });
-      list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-      return list;
+    const res = await fetch('/api/admin/orders', {
+      headers: authHeaders,
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.success && Array.isArray(data.orders)) {
+        return data.orders;
+      }
     }
-    return [];
-  } catch (error: any) {
-    // If not signed in as admin, Firestore rules correctly deny listing orders
-    if (error?.message?.includes('Missing or insufficient permissions') || error?.code === 'permission-denied') {
-      return [];
-    }
-    console.warn('Orders fetch notice:', error);
-    return [];
+  } catch (e) {
+    console.warn('Server admin orders fetch notice:', e);
   }
+
+  return [];
 }
 
 // Delete an order permanently (Admin only)
@@ -762,28 +743,12 @@ export function subscribeToProducts(callback: (products: Product[]) => void): ()
 }
 
 export function subscribeToOrders(callback: (orders: Order[]) => void): () => void {
-  const path = 'orders';
-  let unsubFirestore: (() => void) | null = null;
-  try {
-    unsubFirestore = onSnapshot(
-      collection(db, path),
-      (snapshot) => {
-        const list: Order[] = [];
-        snapshot.forEach((docSnap) => {
-          list.push(docSnap.data() as Order);
-        });
-        list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-        callback(list);
-      },
-      (error) => {
-        console.warn('Real-time orders sync notice:', error);
-      }
-    );
-  } catch {}
-
-  // Active polling for admin when logged in to immediately receive orders placed from customers' phones
+  // Active polling for authenticated admin sessions only (never leaks or triggers unauthenticated Firestore reads)
   let lastOrdersHash = '';
-  const pollTimer = setInterval(async () => {
+  let cancelled = false;
+
+  const pollOrders = async () => {
+    if (cancelled) return;
     const token = typeof window !== 'undefined' ? sessionStorage.getItem('nama_admin_token') : null;
     if (!token) return;
     try {
@@ -792,7 +757,7 @@ export function subscribeToOrders(callback: (orders: Order[]) => void): () => vo
       });
       if (res.ok) {
         const data = await res.json();
-        if (data?.success && Array.isArray(data.orders)) {
+        if (!cancelled && data?.success && Array.isArray(data.orders)) {
           const hash = JSON.stringify(data.orders.map((o: any) => `${o.id}:${o.status}:${o.updatedAt || ''}`));
           if (hash !== lastOrdersHash) {
             lastOrdersHash = hash;
@@ -801,10 +766,13 @@ export function subscribeToOrders(callback: (orders: Order[]) => void): () => vo
         }
       }
     } catch {}
-  }, 3500);
+  };
+
+  void pollOrders();
+  const pollTimer = setInterval(pollOrders, 4000);
 
   return () => {
-    if (unsubFirestore) unsubFirestore();
+    cancelled = true;
     clearInterval(pollTimer);
   };
 }

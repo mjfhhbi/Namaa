@@ -1,7 +1,6 @@
 import React from 'react';
 import { Logo } from './Logo';
 import { StoreSettings } from '../types';
-import namaLogoImg from '../assets/images/nama_store_logo_1791976961130.webp';
 import { 
   PhoneCall, 
   Instagram, 
@@ -153,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-between w-full text-xs text-amber-100/70 gap-3 text-center sm:text-right">
             <div className="flex items-center justify-center sm:justify-start gap-2">
               <img 
-                src={namaLogoImg} 
+                src="/nama-logo.webp" 
                 alt="لوگو فروشگاه ناما" 
                 className="w-5 h-5 rounded-full object-cover border border-[#D4A340]/40 shrink-0 shadow-sm"
                 referrerPolicy="no-referrer"

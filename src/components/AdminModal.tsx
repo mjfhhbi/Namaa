@@ -52,7 +52,6 @@ import {
 import { sendNtfyNotification, fetchAdminSettings, resendOrderNotification } from '../services/storeService';
 import { DEFAULT_STORE_SETTINGS as DEFAULT_SETTINGS, PRESET_PRODUCT_IMAGES as PRESET_IMAGE_OPTIONS } from '../types';
 import { compressImage } from '../utils/imageCompressor';
-import namaLogoImg from '../assets/images/nama_store_logo_1791976961130.webp';
 
 interface AdminModalProps {
   isOpen: boolean;
@@ -937,7 +936,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               <div className="bg-gradient-to-r from-[#163826] via-[#1F3D2B] to-[#2A1D0E] text-white p-4 sm:p-5 rounded-3xl shadow-md border border-[#D4A340]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#FAF8F3] p-1 flex items-center justify-center shrink-0 border border-[#D4A340]/50 shadow-sm">
-                    <img src={namaLogoImg} alt="لوگوی رسمی ناما" className="w-full h-full object-cover rounded-xl" />
+                    <img src="/nama-logo.webp" alt="لوگوی رسمی ناما" className="w-full h-full object-cover rounded-xl" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -3712,7 +3711,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           </div>
                         </div>
 
-                        {/* Step 2: Cloudflare Pages (100% Free Forever - Recommended) */}
+                        {/* Step 2: Cloudflare Pages (Recommended) */}
                         <div className="bg-[#FFF8F0] p-4 sm:p-5 rounded-2xl border border-amber-300/80 space-y-3">
                           <div className="flex items-center justify-between">
                             <span className="font-black text-sm text-[#9A4E08] flex items-center gap-2">
@@ -3724,17 +3723,16 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                             </span>
                           </div>
                           <p className="text-xs text-gray-700 leading-relaxed">
-                            کلودفلر بدون محدودیت پهنای باند و کاملاً رایگان است و لینک اختصاصی فوری به شما می‌دهد:
+                            برای اجرای کامل سایت همراه با APIهای سرور و پنل مدیریت، از استقرار مستقیم با <code>wrangler</code> یا اتصال به گیت‌هاب استفاده کنید:
                           </p>
                           <ol className="text-xs text-gray-700 space-y-2 list-decimal list-inside pr-1">
-                            <li>وارد سایت <a href="https://pages.cloudflare.com" target="_blank" rel="noreferrer" className="text-amber-800 font-bold underline inline-flex items-center gap-1">pages.cloudflare.com <ExternalLink className="w-3 h-3" /></a> شوید و یک اکانت رایگان بسازید.</li>
-                            <li>روی گزینه <strong>Create an application</strong> و سپس تب <strong>Pages</strong> کلیک کنید.</li>
-                            <li>گزینه <strong>Upload assets</strong> یا <strong>Direct Upload</strong> را بزنید و محتویات پوشه <code>dist</code> را داخل آن بیندازید (Drag & Drop).</li>
-                            <li>بلافاصله یک لینک عمومی و همیشگی مانند <code>https://namafoods.pages.dev</code> دریافت می‌کنید که روی تمام گوشی‌ها باز می‌شود!</li>
+                            <li>وارد سایت <a href="https://pages.cloudflare.com" target="_blank" rel="noreferrer" className="text-amber-800 font-bold underline inline-flex items-center gap-1">pages.cloudflare.com <ExternalLink className="w-3 h-3" /></a> شوید و پروژه را از گیت‌هاب متصل کرده یا با دستور <code>npx wrangler pages deploy dist</code> منتشر کنید.</li>
+                            <li>متغیرهای محیطی امن (<code>ADMIN_PIN</code>، <code>ADMIN_JWT_SECRET</code> و اطلاعات فایربیس) را در بخش Settings کلودفلر ثبت کنید.</li>
+                            <li>بلافاصله یک لینک عمومی و همیشگی دریافت می‌کنید که روی تمام گوشی‌ها با سرعت بالا باز می‌شود!</li>
                           </ol>
                         </div>
 
-                        {/* Step 3: Vercel (100% Free) */}
+                        {/* Step 3: Vercel */}
                         <div className="bg-[#F8F9FA] p-4 sm:p-5 rounded-2xl border border-gray-300 space-y-3">
                           <div className="flex items-center justify-between">
                             <span className="font-black text-sm text-[#231709] flex items-center gap-2">
@@ -3747,12 +3745,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           </p>
                           <ol className="text-xs text-gray-700 space-y-2 list-decimal list-inside pr-1">
                             <li>وارد <a href="https://vercel.com" target="_blank" rel="noreferrer" className="text-black font-bold underline inline-flex items-center gap-1">vercel.com <ExternalLink className="w-3 h-3" /></a> شوید و با اکانت GitHub رایگان وارد شوید.</li>
-                            <li>سورس‌کد پروژه (فایل source.zip) را در مخزن گیت‌هاب قرار داده یا با دستور <code>npx vercel</code> در ترمینال مستقر کنید.</li>
+                            <li>کد پروژه را در مخزن گیت‌هاب قرار داده یا با دستور <code>npx vercel</code> در ترمینال مستقر کنید.</li>
                             <li>یک لینک عمومی رایگان مانند <code>https://namafoods.vercel.app</code> به شما اختصاص می‌یابد.</li>
                           </ol>
                         </div>
 
-                        {/* Step 4: Liara Hosting (Best for .ir domains and Iran ping) */}
+                        {/* Step 4: Liara Hosting */}
                         <div className="bg-[#F0F7F2] p-4 sm:p-5 rounded-2xl border border-emerald-200 space-y-3">
                           <div className="flex items-center justify-between">
                             <span className="font-black text-sm text-[#163826] flex items-center gap-2">
@@ -3768,42 +3766,29 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                           </p>
                           <ol className="text-xs text-gray-700 space-y-2 list-decimal list-inside pr-1">
                             <li>در <a href="https://liara.ir" target="_blank" rel="noreferrer" className="text-emerald-700 font-bold underline inline-flex items-center gap-1">liara.ir <ExternalLink className="w-3 h-3" /></a> ثبت‌نام کنید.</li>
-                            <li>یک برنامه از نوع <strong>React</strong> یا <strong>Static Platform</strong> با نام دلخواه بسازید.</li>
+                            <li>یک برنامه از نوع <strong>NodeJS</strong> یا <strong>Docker</strong> با نام دلخواه بسازید.</li>
                             <li>پوشه پروژه را با نرم‌افزار Liara Desktop یا دستور <code>liara deploy</code> آپلود کنید.</li>
                           </ol>
                         </div>
 
-                        {/* Step 5: Traditional cPanel / DirectAdmin */}
-                        <div className="bg-[#FAF8F3] p-4 sm:p-5 rounded-2xl border border-[#EADFCB] space-y-3">
-                          <span className="font-black text-sm text-[#231709] flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-[#A47922] text-white text-xs flex items-center justify-center font-bold">۵</span>
-                            <span>استقرار روی هاست معمولی لینوکس (cPanel / DirectAdmin)</span>
-                          </span>
-                          <ol className="text-xs text-gray-600 space-y-2 list-decimal list-inside pr-1">
-                            <li>فایل <code>nama-foods-dist.zip</code> را از دکمه بالا دانلود کنید.</li>
-                            <li>وارد کنترل‌پنل هاست خود شوید، به بخش <strong>File Manager</strong> و سپس پوشه <strong>public_html</strong> بروید.</li>
-                            <li>فایل ZIP را در <code>public_html</code> آپلود و سپس Extract کنید. سایت شما بلافاصله در دامنه اصلی فعال می‌شود.</li>
-                          </ol>
-                        </div>
-
-                        {/* Step 4: Connecting Custom Domain */}
+                        {/* Step 5: Custom Domain */}
                         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 space-y-3">
                           <span className="font-black text-sm text-[#231709] flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-[#231709] text-white text-xs flex items-center justify-center font-bold">۴</span>
+                            <span className="w-6 h-6 rounded-full bg-[#231709] text-white text-xs flex items-center justify-center font-bold">۵</span>
                             <span>تنظیم دامنه اختصاصی (مثلاً namafoods.ir یا namafood.com)</span>
                           </span>
                           <ul className="text-xs text-gray-600 space-y-2 pr-1">
                             <li className="flex items-start gap-2">
                               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                              <span>دامنه خود را از ایرنیک (nic.ir) یا شرکت‌های هاستینگ معتبر (ایران‌سرور، سون‌هاست و...) خریداری کنید.</span>
+                              <span>دامنه خود را از ایرنیک (nic.ir) یا شرکت‌های هاستینگ معتبر خریداری کنید.</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                              <span>نیم‌سرورهای (DNS NameServers) هاست خریداری‌شده را در پنل دامنه خود ست کنید.</span>
+                              <span>رکوردهای DNS یا نیم‌سرورهای سرویس میزبانی را در پنل دامنه خود ست کنید.</span>
                             </li>
                             <li className="flex items-start gap-2">
                               <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                              <span>گواهی امنیتی SSL رایگان (Let's Encrypt) را در کنترل‌پنل هاست با ۱ کلیک فعال کنید تا آدرس سایت با https باز شود.</span>
+                              <span>گواهی امنیتی SSL رایگان در کلودفلر و لیارا به‌صورت خودکار فعال می‌شود تا سایت با https باز شود.</span>
                             </li>
                           </ul>
                         </div>

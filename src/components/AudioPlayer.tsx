@@ -88,7 +88,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ className = '' }) => {
       <audio
         ref={audioRef}
         loop
-        preload="auto"
+        preload="metadata"
         onPlay={() => setIsPlaying(true)}
         onPause={() => {
           if (userHasMutedRef.current) {
